@@ -2,64 +2,53 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
-    private $posts = [
-        [
-            'id' => 1,
-            'title' => 'title 1',
-            'description' => 'description for post 1',
-            'creator' => 'Kareem',
-            'created_at' => '2018-04-10'
-        ],
-        [
-            'id' => 2,
-            'title' => 'title 2',
-            'description' => 'description for post 2',
-            'creator' => 'Mohamed',
-            'created_at' => '2018-04-12'
-        ],
-        [
-            'id' => 3,
-            'title' => 'title 3',
-            'description' => 'description for post 3',
-            'creator' => 'Ahmed',
-            'created_at' => '2018-04-13'
-        ]
-    ];
-
     public function index()
     {
-        return view('posts.index', ['posts' => $this->posts]);
+        $posts = Post::with('user')->paginate(10);
+        $users = User::all();
+        return view("posts.index", ["posts" => $posts, "users" => $users]);
     }
+
+
 
     public function create()
     {
-        return view('posts.create');
+        $users = User::all();
+        return view('posts.create', ["users" => $users]);
     }
 
     public function store(Request $request)
     {
-        $createdPost = [
-            'id' => count($this->posts) + 1,
-            'title' => $request->title,
-            'description' => $request->description,
-            'creator' => $request->creator,
-            'created_at' => now()->toDateString()
-        ];
-
-        $this->posts[] = $createdPost;
-        return redirect()->route('posts.index');
+        Post::create([
+            "title" => $request->title,
+            "description" => $request->description,
+            "creator" => $request->creator,
+            "user_id" => $request->creator
+        ]);
+        return redirect()->route("posts.index");
     }
 
-    public function destroy($id)
+    public function show(Post $post)
     {
-        $this->posts = array_filter($this->posts, function ($post) use ($id) {
-            return $post['id'] != $id;
-        });
+        return view('posts.show', ["post" => $post]);
+    }
 
+    public function confirmDelete(Post $post)
+    {
+        return view('posts.confirm-delete', ["post" => $post]);
+    }
+    public function destroy(Post $post)
+    {
+        $post->delete();
         return redirect()->route('posts.index');
     }
+
+
+
 }
