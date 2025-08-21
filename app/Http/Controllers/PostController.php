@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\UpdatePostRequest;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -11,26 +12,26 @@ class PostController extends Controller
     public function index()
     {
         $posts = Post::with('user')->paginate(10);
-        $users = User::all();
-        return view("posts.index", ["posts" => $posts, "users" => $users]);
+        return view("posts.index", ["posts" => $posts]);
     }
 
 
 
     public function create()
     {
-        $users = User::all();
-        return view('posts.create', ["users" => $users]);
+        return view('posts.create');
     }
 
-    public function store(Request $request)
+    public function store(Request $request, Post $post)
     {
-        Post::create([
-            "title" => $request->title,
-            "description" => $request->description,
-            "creator" => $request->creator,
-            "user_id" => $request->creator
-        ]);
+        $validated = $request->validate(
+            [
+                'title' => 'required',
+                'description' => 'required|min:10'
+            ]
+        );
+
+        Post::create($validated);
         return redirect()->route("posts.index");
     }
 
@@ -43,12 +44,52 @@ class PostController extends Controller
     {
         return view('posts.confirm-delete', ["post" => $post]);
     }
+
+
     public function destroy(Post $post)
     {
         $post->delete();
         return redirect()->route('posts.index');
     }
 
+    public function edit($id)
+    {
+        $users = User::all();
+        $post = Post::findOrFail($id);
+        return view('posts.edit', ["post" => $post, "users" => $users]);
+    }
+    public function update(Request $request, Post $post)
+    {
+        $validated = $request->validate([
+            'title' => 'required',
+            'description' => 'required',
+        ]);
+
+        $post->update($validated);
+
+        return redirect()->route('posts.index');
+    }
+
+
+    public function trashed()
+    {
+        $posts = Post::onlyTrashed()->paginate(10);
+        dd($posts);
+    }
+
+    public function restore($id)
+    {
+        $post = Post::onlyTrashed()->findOrFail($id);`
+        $post->restore();
+        dd($post);
+    }
+
+    public function forceDelete($id)
+    {
+        $post = Post::onlyTrashed()->findOrFail($id);
+        $post->forceDelete();
+        dd($post);
+    }
 
 
 }

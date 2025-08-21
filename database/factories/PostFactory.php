@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,15 +18,9 @@ class PostFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => $this->faker->words(6, true),
-
-            'description' => $this->faker->paragraph(),
-
-            'creator' => $this->faker->name(),
-
-            'created_at' => $this->faker->dateTimeBetween('-1 year', 'now'),
-
-            'updated_at' => now(),
+            'title' => fake()->title(),
+            'description' => fake()->text(),
+            'user_id' => User::factory()
         ];
     }
 }

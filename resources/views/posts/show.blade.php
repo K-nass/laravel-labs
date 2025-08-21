@@ -12,4 +12,5 @@
     <div class="font-bold text-xl mb-2">{{$post['posted_by']}}</div>
 </div>
 </div>
+
 @endsection
