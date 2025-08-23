@@ -12,6 +12,9 @@
                 <input type="text" id="title" name="title"
                     class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-200">
             </div>
+            @error('title')
+                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+            @enderror
 
             <div>
                 <label for="description" class="block text-gray-700 font-medium mb-1">Description</label>
@@ -19,14 +22,22 @@
                     class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-200"></textarea>
             </div>
 
+            @error('description')
+                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+            @enderror
+
             <div>
                 <label for="creator" class="block text-gray-700 font-medium mb-1">Post Creator</label>
                 <select id="creator" name="creator"
                     class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring focus:ring-blue-200">
-                    {{-- @foreach ($users as $user)
+                    @foreach ($users as $user)
                         <option value={{ $user->id }}>{{ $user->name }}</option>
-                    @endforeach --}}
+                    @endforeach
                 </select>
+
+                @error('creator')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
             </div>
             <div>
                 <button type="submit" class="bg-green-500 text-2xl p-2 rounded-2xl">

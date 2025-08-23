@@ -18,7 +18,7 @@ class CommentController extends Controller
             'body' => $validated['body'],
         ]);
 
-        return view('posts.index');
+        return redirect()->route('posts.show', $post->id);
     }
 
     public function edit(Comment $comment)
@@ -36,6 +36,7 @@ class CommentController extends Controller
 
         return redirect()->route('posts.show', $comment->commentable_id);
     }
+
 
     public function destroy(Comment $comment)
     {

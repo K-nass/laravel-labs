@@ -19,7 +19,8 @@ class PostController extends Controller
 
     public function create()
     {
-        return view('posts.create');
+        $users = User::all();
+        return view('posts.create', ['users' => $users]);
     }
 
     public function store(Request $request, Post $post)
@@ -79,7 +80,7 @@ class PostController extends Controller
 
     public function restore($id)
     {
-        $post = Post::onlyTrashed()->findOrFail($id);`
+        $post = Post::onlyTrashed()->findOrFail($id);
         $post->restore();
         dd($post);
     }

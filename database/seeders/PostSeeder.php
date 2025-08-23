@@ -13,7 +13,6 @@ class PostSeeder extends Seeder
      */
     public function run()
     {
-        // Create 500 posts using the factory
         Post::factory()->count(500)->create();
     }
 }
