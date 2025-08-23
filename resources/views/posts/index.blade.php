@@ -2,12 +2,19 @@
 
 @section('content')
     <div class=" mx-auto px-4 py-6">
-        <div class="mb-4">
+        <div class="mb-4 flex justify-between">
             <a href="{{ route('posts.create') }}"
                 class="inline-block px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1">
                 Create Post
             </a>
+
+            @if (auth()->check() && auth()->user()->is_admin)
+                <a href="{{ route('admin.users.emails') }}" class="block bg-red-500 text-white fw-bolder p-2">
+                    View User Emails
+                </a>
+            @endif
         </div>
+
 
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-200 border border-gray-200 shadow-sm rounded-lg">

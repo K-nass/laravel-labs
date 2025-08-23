@@ -15,26 +15,26 @@ class PostController extends Controller
         return view("posts.index", ["posts" => $posts]);
     }
 
-
-
     public function create()
     {
         $users = User::all();
         return view('posts.create', ['users' => $users]);
     }
 
-    public function store(Request $request, Post $post)
+    public function store(Request $request)
     {
-        $validated = $request->validate(
-            [
-                'title' => 'required',
-                'description' => 'required|min:10'
-            ]
-        );
+        $validated = $request->validate([
+            'title' => 'required',
+            'description' => 'required|min:10'
+        ]);
+
+        $validated['user_id'] = auth()->id();
 
         Post::create($validated);
-        return redirect()->route("posts.index");
+
+        return redirect()->route("posts.index")->with('success', 'Post created successfully.');
     }
+
 
     public function show(Post $post)
     {
@@ -71,6 +71,13 @@ class PostController extends Controller
         return redirect()->route('posts.index');
     }
 
+    public function listEmails()
+    {
+        $emails = User::pluck('email');
+
+        return view('admin.emails', compact('emails'));
+    }
+
 
     public function trashed()
     {
@@ -91,6 +98,7 @@ class PostController extends Controller
         $post->forceDelete();
         dd($post);
     }
+
 
 
 }

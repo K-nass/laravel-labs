@@ -11,7 +11,8 @@ class Post extends Model
     use HasFactory, SoftDeletes;
     protected $fillable = [
         "title",
-        "description"
+        "description",
+        "user_id"
     ];
     public function comments()
     {
