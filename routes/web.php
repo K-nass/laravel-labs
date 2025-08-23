@@ -5,14 +5,14 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-// Route::get('/', function () {
-//     return redirect()->route('posts.index');
-// });
+Route::get('/', function () {
+    return redirect()->route('posts.index');
+});
 
 
-// Route::get('/', function () {
-//     return view('dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
 
 Route::get('/', [PostController::class, 'index'])
@@ -42,20 +42,20 @@ Route::put('/comments/{comment}', [CommentController::class, 'update'])->name('c
 
 
 
-// Route::get('/', function () {
-//     return redirect()->route('posts.index');
-// });
+Route::get('/', function () {
+    return redirect()->route('posts.index');
+});
 Route::get('posts/{post}/confirm-delete', [PostController::class, 'confirmDelete'])
     ->name('posts.confirmDelete');
 
 Route::resource('posts', PostController::class);
 
 
-// Route::get('/posts/trashed', [PostController::class, 'trashed'])->name('posts.trashed');
+Route::get('/posts/trashed', [PostController::class, 'trashed'])->name('posts.trashed');
 
-// Route::post('/posts/{id}/restore', [PostController::class, 'restore'])->name('posts.restore');
+Route::post('/posts/{id}/restore', [PostController::class, 'restore'])->name('posts.restore');
 
-// Route::delete('/posts/{id}/force-delete', [PostController::class, 'forceDelete'])->name('posts.forceDelete');
+Route::delete('/posts/{id}/force-delete', [PostController::class, 'forceDelete'])->name('posts.forceDelete');
 
 
 
